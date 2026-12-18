@@ -1,0 +1,85 @@
+{
+  "COST2100": "https://github.com/cost2100/cost2100/tree/d97580cb5d6760df109bd375ab7d88a1d500ac99/matlab",
+  "network": "SemiUrban_300MHz",
+  "scenario": "LOS",
+  "center_hz": 285000000.0,
+  "bandwidth_hz": 20000000.0,
+  "first_hz": 275000000.0,
+  "nfft": 257,
+  "spacing_hz": 78125.0,
+  "role": "disjoint train, validation and unchanged test",
+  "n_samples": 150000,
+  "mode": "calibrated",
+  "array": "32 elements, half wavelength; MS arrival angle (empirical compatibility)",
+  "position": "BS origin; random UE z=0, mutually independent abs(x),abs(y) uniform [80,200] m, random signs",
+  "seed": {
+    "train": [
+      96060001,
+      96160000
+    ],
+    "val": [
+      96160001,
+      96190000
+    ],
+    "test": [
+      96040001,
+      96060000
+    ]
+  },
+  "HT": "Centered orthonormal spatial FFT, delay IFFT at nfft, first 32 taps divided by twice full peak, real and imag +0.5, C order.",
+  "HF_all": "First 125 angular-frequency tones scaled by 2*peak / summed squared norm of first 125 tones.",
+  "files": [
+    {
+      "file": "DATA_Htestout.mat",
+      "shape": [
+        20000,
+        2048
+      ],
+      "key": "HT",
+      "dtype": "float64",
+      "sha256": "32e5d75a81a94cb744cb1a7aad3317aa267aaddaf3ebc34edbac434aff26a7da"
+    },
+    {
+      "file": "DATA_HtestFout_all.mat",
+      "shape": [
+        20000,
+        4000
+      ],
+      "key": "HF_all",
+      "dtype": "complex128",
+      "sha256": "13daddd0a1eadd7947347158d255ec3ef43248ae239ceb91474968c70e3372c4"
+    },
+    {
+      "file": "DATA_Htrainout.mat",
+      "key": "HT",
+      "shape": [
+        100000,
+        2048
+      ],
+      "dtype": "float64",
+      "sha256": "730b3dbe17a829b34a457ad0dba39e2de138302962cd1f68a5c3322f5a7f5524",
+      "first_seed": 96060001,
+      "last_seed": 96160000,
+      "mean_energy_retained": 0.9580817522745809
+    },
+    {
+      "file": "DATA_Hvalout.mat",
+      "key": "HT",
+      "shape": [
+        30000,
+        2048
+      ],
+      "dtype": "float64",
+      "sha256": "dacf93d2c77c136e2f2262a806b46be7280d1aa335f000a537e0603e2a008355",
+      "first_seed": 96160001,
+      "last_seed": 96190000,
+      "mean_energy_retained": 0.9582622379215628
+    }
+  ],
+  "counts": {
+    "train": 100000,
+    "val": 30000,
+    "test": 20000
+  },
+  "test_mean_energy_retained": 0.9578186636797452
+}

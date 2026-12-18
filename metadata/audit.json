@@ -1,0 +1,54 @@
+{
+  "splits": {
+    "train": {
+      "rows": 100000,
+      "unique": 100000,
+      "delay_mean": 14.35469768424507,
+      "top10": 0.6000084280967712,
+      "mean_energy_retained": 0.9580817522745809
+    },
+    "val": {
+      "rows": 30000,
+      "unique": 30000,
+      "delay_mean": 14.352978318741151,
+      "top10": 0.6013983488082886,
+      "mean_energy_retained": 0.9582622379215628
+    },
+    "test": {
+      "rows": 20000,
+      "unique": 20000,
+      "delay_mean": 14.365150361832464,
+      "top10": 0.6000999212265015,
+      "mean_energy_retained": 0.9578186636797452
+    }
+  },
+  "overlap": {
+    "train_val": {
+      "shared": 0,
+      "max_cosine": 0.852220356464386,
+      "count_ge_099": 0
+    },
+    "train_test": {
+      "shared": 0,
+      "max_cosine": 0.844810426235199,
+      "count_ge_099": 0
+    },
+    "val_test": {
+      "shared": 0,
+      "max_cosine": 0.8366826176643372,
+      "count_ge_099": 0
+    },
+    "train_original_train": {
+      "shared": 0
+    },
+    "val_original_train": {
+      "shared": 0
+    },
+    "test_original_train": {
+      "shared": 0
+    }
+  },
+  "unique_positions": 150000,
+  "unique_seeds": 150000,
+  "test_matches_calibrated_sha256": true
+}
