@@ -95,24 +95,24 @@ For Outdoor, each `*_samples.csv` lists the seed, user position, ray count, peak
 
 ## Test NMSE
 
-We evaluated all models on the same 20,000 Outdoor test samples. Lower NMSE (dB) is better. **Bold** marks the best score in each column.
+Both Outdoor test sets contain 20,000 samples. Lower NMSE (dB) is better. The change in parentheses is **Δ = corrected NMSE − original NMSE**. A positive value means higher error. Bold marks the best result in each corrected column.
 
-| Model | 1/4 Zero-shot | 1/4 FT100 | 1/16 Zero-shot | 1/16 FT100 |
-|---|---:|---:|---:|---:|
-| LRP (r16-d512) | −6.813 | −8.176 | −3.600 | −3.926 |
-| CsiNet | −4.999 | −7.944 | −2.030 | −3.961 |
-| DCRNetV2-unified | −5.671 | −9.220 | −1.798 | −4.369 |
-| DCRNetV2-large-O | −5.898 | −9.265 | −1.826 | −4.375 |
-| DCRNetV2-XL | — | — | −3.275 | −5.416 |
-| CSI-StripeFormer | −4.470 | **−12.209** | −2.258 | −5.128 |
-| TransNet (`batch_first=True`) | **−7.372** | −12.063 | **−6.327** | **−7.372** |
+| Model | 1/4 Original | 1/4 ZT (Δ) | 1/4 FT100 (Δ) | 1/16 Original | 1/16 ZT (Δ) | 1/16 FT100 (Δ) |
+|---|---:|---:|---:|---:|---:|---:|
+| LRP (r16-d512) | −9.038 | −6.813 (+2.225) | −8.176 (+0.861) | −4.190 | −3.600 (+0.590) | −3.926 (+0.264) |
+| CsiNet | −8.754 | −4.999 (+3.755) | −7.944 (+0.810) | −4.510 | −2.030 (+2.480) | −3.961 (+0.549) |
+| DCRNetV2-unified | −12.987 | −5.671 (+7.316) | −9.220 (+3.767) | −5.846 | −1.798 (+4.048) | −4.369 (+1.476) |
+| DCRNetV2-large-O | −13.354 | −5.898 (+7.456) | −9.265 (+4.089) | −5.914 | −1.826 (+4.088) | −4.375 (+1.539) |
+| DCRNetV2-XL | — | — | — | −17.183 | −3.275 (+13.908) | −5.416 (+11.767) |
+| CSI-StripeFormer | −23.084 | −4.470 (+18.615) | **−12.209** (+10.875) | −20.318 | −2.258 (+18.060) | −5.128 (+15.190) |
+| TransNet | −14.048 | **−7.372** (+6.676) | −12.063 (+1.985) | −7.567 | **−6.327** (+1.241) | **−7.372** (+0.195) |
 
-- **Zero-shot** evaluates the original Outdoor weights directly.
-- For **FT100**, we fine-tuned each model for 100 epochs per learning rate. We selected the learning rate and checkpoint with the lowest validation NMSE.
-- **TransNet** uses `batch_first=True` so attention stays within each sample.
-- **DCRNetV2-XL** was evaluated at 1/16 only.
+- **Original and zero-shot (ZT)** use the same pretrained weights on the original and corrected test sets, respectively.
+- **FT100** starts from those weights. We fine-tuned for 100 epochs per learning rate on the corrected training set and selected the checkpoint with the lowest validation NMSE.
+- **TransNet** uses `batch_first=True` on both datasets.
+- **DCRNetV2-large-O** uses 7.00M FLOPs at 1/4 and 3.97M at 1/16. We tested **DCRNetV2-XL** at 1/16 only.
 
-We average linear NMSE over each group of 200 consecutive samples, convert each mean to dB and average the 100 group scores.
+We average linear NMSE over each group of 200 consecutive samples, convert each mean to dB and average the 100 group scores. We calculate changes before rounding. [Download the scores, selected epochs and checkpoint hashes](metadata/outdoor-matched.csv) · [LaTeX table](metadata/outdoor-matched.tex)
 
 ## Simulation settings
 
