@@ -1,10 +1,17 @@
 # COST2100 Outdoor 校准版数据集
 
-[**从 Google Drive 下载**](https://drive.google.com/file/d/1JCrCiAH7ynsc8ptr9XhnPHoBqo-D3LTo/view?usp=drivesdk) · [测试集 NMSE](#测试集-nmse) · [English](README.md) · [文件校验值](metadata/SHA256SUMS) · [仿真参数](metadata/manifest.json)
+[测试集 NMSE](#测试集-nmse) · [English](README.md) · [Outdoor 仿真参数](metadata/manifest.json)
 
-COST2100 Outdoor 提供 **15 万条互不重复的 CSI 样本**，用于 CSI 反馈实验。四个 MATLAB 文件沿用 CsiNet 的文件名、变量名和矩阵维度。
+## 数据下载
 
-## 为什么重新生成
+| Google Drive | 内容 | 大小 | SHA-256 |
+|---|---|---:|---|
+| [**COST2100 Fixed 完整版**](https://drive.google.com/file/d/17stcH0vjgPLL_pA8pAyf62qOwK1UpsmU/view?usp=drivesdk) | 原版 Indoor + 修正版 Outdoor | 7.12 GB | [压缩包](metadata/COST2100-Fixed.zip.sha256) · [文件](metadata/fixed.sha256) |
+| [仅 Outdoor](https://drive.google.com/file/d/1JCrCiAH7ynsc8ptr9XhnPHoBqo-D3LTo/view?usp=drivesdk) | 修正版 Outdoor | 3.75 GB | [压缩包](metadata/COST2100-Calibrated-Outdoor-150k.zip.sha256) · [文件](metadata/SHA256SUMS) |
+
+两个压缩包中的 15 万条 Outdoor 样本完全相同，均沿用 CsiNet 的文件格式。**COST2100 Fixed 完整版**还包含 [CsiNet 原版 Indoor](https://github.com/sydney222/Python_CsiNet#step2-data-preparation) 的 4 个文件，内容保持不变。每个场景各有 10 万条训练样本、3 万条验证样本和 2 万条测试样本，合计 30 万条，互不重复。
+
+## 为什么重新生成 Outdoor
 
 [原版 CsiNet Outdoor 数据集](https://github.com/sydney222/Python_CsiNet#step2-data-preparation)的 3 万条验证样本和 2 万条测试样本全部出现在训练集中。
 
@@ -28,18 +35,36 @@ COST2100 Outdoor 提供 **15 万条互不重复的 CSI 样本**，用于 CSI 反
 
 ## 下载与校验
 
-将 [COST2100-Calibrated-Outdoor-150k.zip](https://drive.google.com/file/d/1JCrCiAH7ynsc8ptr9XhnPHoBqo-D3LTo/view?usp=drivesdk)（3.75 GB）下载到仓库根目录，使用 Python 3.11 或更高版本执行以下命令。
+从[数据下载](#数据下载)中任选一个压缩包，放到仓库根目录，执行对应命令。
+
+**COST2100 Fixed 完整版**解压后，8 个 MATLAB 文件都在 `COST2100-Fixed/` 中。
+
+```bash
+sha256sum -c metadata/COST2100-Fixed.zip.sha256
+unzip COST2100-Fixed.zip
+(cd COST2100-Fixed && sha256sum -c SHA256SUMS)
+```
+
+**仅 Outdoor** 解压后，4 个 MATLAB 文件都在 `cost2100-calibrated-ft/data/` 中。
+
+```bash
+sha256sum -c metadata/COST2100-Calibrated-Outdoor-150k.zip.sha256
+unzip COST2100-Calibrated-Outdoor-150k.zip
+(cd cost2100-calibrated-ft/data && sha256sum -c SHA256SUMS)
+```
+
+使用 Python 3.11 或更高版本检查 Outdoor 的重复样本。如果只下载了 Outdoor，将下方的 `COST2100-Fixed` 换成 `cost2100-calibrated-ft/data`。
 
 ```bash
 python -m pip install -r requirements.txt
-sha256sum -c metadata/COST2100-Calibrated-Outdoor-150k.zip.sha256
-unzip COST2100-Calibrated-Outdoor-150k.zip
-python verify.py cost2100-calibrated-ft/data
+python verify.py COST2100-Fixed
 ```
 
-`verify.py` 检查文件校验值、矩阵形状、取值范围、随机种子、用户位置和重复样本。在最后一条命令后加上 `--original /path/to/legacy/COST2100`，即可与原版数据交叉查重。
+在最后一条命令后加上 `--original /path/to/legacy/COST2100`，即可与原版 Outdoor 交叉查重。
 
 ## 数据格式
+
+下表列出 Outdoor 文件。下载完整包后，把示例中的 `scenario` 改为 `"in"` 就能读取 Indoor。
 
 | 文件名 | MATLAB 变量 | 形状 | 类型 |
 |---|---|---:|---|
@@ -53,11 +78,12 @@ from pathlib import Path
 import numpy as np
 from scipy.io import loadmat
 
-data = Path("cost2100-calibrated-ft/data")
-ht = loadmat(data / "DATA_Htestout.mat")["HT"]
+data = Path("COST2100-Fixed")  # 仅 Outdoor 时改用 Path("cost2100-calibrated-ft/data")
+scenario = "out"
+ht = loadmat(data / f"DATA_Htest{scenario}.mat")["HT"]
 x = ht.astype(np.float32).reshape(-1, 2, 32, 32, order="C")
 h = (x[:, 0] - 0.5) + 1j * (x[:, 1] - 0.5)
-hf = loadmat(data / "DATA_HtestFout_all.mat")["HF_all"].reshape(-1, 32, 125)
+hf = loadmat(data / f"DATA_HtestF{scenario}_all.mat")["HF_all"].reshape(-1, 32, 125)
 print(x.shape, h.shape, hf.shape)
 ```
 
@@ -65,11 +91,11 @@ print(x.shape, h.shape, hf.shape)
 - `h` 是计算 NMSE 使用的复数信道。
 - `hf` 是计算频域相关系数 ρ 的参考信道。逐样本归一化去除了绝对路径损耗信息。
 
-每个 `*_samples.csv` 文件逐行记录随机种子、用户位置、路径数、峰值和保留能量比例。
+Outdoor 的 `*_samples.csv` 文件逐行记录随机种子、用户位置、路径数、峰值和保留能量比例。
 
 ## 测试集 NMSE
 
-所有模型使用相同的 2 万条测试样本。NMSE 单位为 dB，越低越好。**粗体**表示该列最优。
+所有模型使用相同的 2 万条 Outdoor 测试样本。NMSE 单位为 dB，越低越好。**粗体**表示该列最优。
 
 | 模型 | 1/4 Zero-shot | 1/4 FT100 | 1/16 Zero-shot | 1/16 FT100 |
 |---|---:|---:|---:|---:|
@@ -121,12 +147,10 @@ python verify.py generated
 
 生成环境为 GNU Octave 8.4.0、Python 3.12、NumPy 1.26.4 和 SciPy 1.17.1。
 
-安装 Matplotlib 后，运行 `python profiles.py cost2100-calibrated-ft/data --original /path/to/legacy/COST2100 --output profiles.png` 可复现功率分布图。
+安装 Matplotlib 后，运行 `python profiles.py COST2100-Fixed --original /path/to/legacy/COST2100 --output profiles.png` 可复现功率分布图。
 
 ## 来源
 
 仿真使用 [COST2100 信道模型](https://github.com/cost2100/cost2100/tree/d97580cb5d6760df109bd375ab7d88a1d500ac99/matlab)。[单链路计算实现](octave/one_link.m)保留了上游作者信息，适用 [GNU GPL v3 或后续版本](octave/COPYING)。
 
 L. Liu 等，“The COST 2100 MIMO channel model,” *IEEE Wireless Communications*, 19(6), 92–99, 2012。
-
-[数据包 SHA-256](metadata/COST2100-Calibrated-Outdoor-150k.zip.sha256)

@@ -6,6 +6,7 @@ generated/
 upstream/
 build/
 cost2100-calibrated-ft/
+COST2100-Fixed/
 *.mat
 *.zip
 *.zip.*

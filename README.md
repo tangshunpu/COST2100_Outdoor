@@ -1,10 +1,17 @@
-# COST2100 Outdoor · 150,000 disjoint CSI samples
+# COST2100 Outdoor
 
-[**Download the dataset from Google Drive**](https://drive.google.com/file/d/1JCrCiAH7ynsc8ptr9XhnPHoBqo-D3LTo/view?usp=drivesdk) · [Test NMSE](#test-nmse) · [中文说明](README.zh-CN.md) · [File hashes](metadata/SHA256SUMS) · [Simulation settings](metadata/manifest.json)
+[Test NMSE](#test-nmse) · [中文说明](README.zh-CN.md) · [Outdoor simulation settings](metadata/manifest.json)
 
-COST2100 Outdoor provides **150,000 unique CSI samples** for CSI feedback experiments. The four MATLAB files use the same filenames, variables and shapes as CsiNet.
+## Downloads
 
-## Why regenerate the splits?
+| Google Drive | Contents | Size | SHA-256 |
+|---|---|---:|---|
+| [**COST2100 Fixed**](https://drive.google.com/file/d/17stcH0vjgPLL_pA8pAyf62qOwK1UpsmU/view?usp=drivesdk) | Original Indoor + corrected Outdoor | 7.12 GB | [ZIP](metadata/COST2100-Fixed.zip.sha256) · [Files](metadata/fixed.sha256) |
+| [Outdoor only](https://drive.google.com/file/d/1JCrCiAH7ynsc8ptr9XhnPHoBqo-D3LTo/view?usp=drivesdk) | Corrected Outdoor | 3.75 GB | [ZIP](metadata/COST2100-Calibrated-Outdoor-150k.zip.sha256) · [Files](metadata/SHA256SUMS) |
+
+Both downloads contain the same 150,000 Outdoor samples in CsiNet format. **COST2100 Fixed** also includes the four original [CsiNet Indoor files](https://github.com/sydney222/Python_CsiNet#step2-data-preparation), unchanged. Each scenario has 100,000 training, 30,000 validation and 20,000 test samples. All 300,000 inputs are unique.
+
+## Why regenerate Outdoor?
 
 In the [original CsiNet Outdoor dataset](https://github.com/sydney222/Python_CsiNet#step2-data-preparation), all 30,000 validation samples and all 20,000 test samples also appear in the training set.
 
@@ -28,18 +35,36 @@ We calibrated the simulation using the original training set. The plot compares 
 
 ## Download and check
 
-Save [COST2100-Calibrated-Outdoor-150k.zip](https://drive.google.com/file/d/1JCrCiAH7ynsc8ptr9XhnPHoBqo-D3LTo/view?usp=drivesdk) (3.75 GB) in the repository root. Run these commands with Python 3.11 or later.
+Save one ZIP from [Downloads](#downloads) in the repository root. Run the commands for that ZIP.
+
+**COST2100 Fixed** extracts all eight MATLAB files into `COST2100-Fixed/`.
+
+```bash
+sha256sum -c metadata/COST2100-Fixed.zip.sha256
+unzip COST2100-Fixed.zip
+(cd COST2100-Fixed && sha256sum -c SHA256SUMS)
+```
+
+**Outdoor only** extracts the four Outdoor MATLAB files into `cost2100-calibrated-ft/data/`.
+
+```bash
+sha256sum -c metadata/COST2100-Calibrated-Outdoor-150k.zip.sha256
+unzip COST2100-Calibrated-Outdoor-150k.zip
+(cd cost2100-calibrated-ft/data && sha256sum -c SHA256SUMS)
+```
+
+To check the Outdoor splits for duplicates, use Python 3.11 or later. For the Outdoor-only ZIP, replace `COST2100-Fixed` with `cost2100-calibrated-ft/data`.
 
 ```bash
 python -m pip install -r requirements.txt
-sha256sum -c metadata/COST2100-Calibrated-Outdoor-150k.zip.sha256
-unzip COST2100-Calibrated-Outdoor-150k.zip
-python verify.py cost2100-calibrated-ft/data
+python verify.py COST2100-Fixed
 ```
 
-`verify.py` checks file hashes, array shapes, value ranges, seeds, locations and duplicate samples. To compare against CsiNet, add `--original /path/to/legacy/COST2100` to the last command.
+Add `--original /path/to/legacy/COST2100` to compare against the original Outdoor files.
 
 ## Load the data
+
+The table lists the Outdoor files. In the full ZIP, set `scenario = "in"` in the example to load Indoor.
 
 | File | MATLAB key | Shape | Stored type |
 |---|---|---:|---|
@@ -53,11 +78,12 @@ from pathlib import Path
 import numpy as np
 from scipy.io import loadmat
 
-data = Path("cost2100-calibrated-ft/data")
-ht = loadmat(data / "DATA_Htestout.mat")["HT"]
+data = Path("COST2100-Fixed")  # Outdoor only: Path("cost2100-calibrated-ft/data")
+scenario = "out"
+ht = loadmat(data / f"DATA_Htest{scenario}.mat")["HT"]
 x = ht.astype(np.float32).reshape(-1, 2, 32, 32, order="C")
 h = (x[:, 0] - 0.5) + 1j * (x[:, 1] - 0.5)
-hf = loadmat(data / "DATA_HtestFout_all.mat")["HF_all"].reshape(-1, 32, 125)
+hf = loadmat(data / f"DATA_HtestF{scenario}_all.mat")["HF_all"].reshape(-1, 32, 125)
 print(x.shape, h.shape, hf.shape)
 ```
 
@@ -65,11 +91,11 @@ print(x.shape, h.shape, hf.shape)
 - `h` is the complex channel used to compute NMSE.
 - `hf` is the frequency reference for correlation (ρ). Per-sample normalization removes absolute path loss.
 
-Each `*_samples.csv` lists the seed, user position, ray count, peak magnitude and retained energy fraction for each row.
+For Outdoor, each `*_samples.csv` lists the seed, user position, ray count, peak magnitude and retained energy fraction for each row.
 
 ## Test NMSE
 
-We evaluated all models on the same 20,000 test samples. Lower NMSE (dB) is better. **Bold** marks the best score in each column.
+We evaluated all models on the same 20,000 Outdoor test samples. Lower NMSE (dB) is better. **Bold** marks the best score in each column.
 
 | Model | 1/4 Zero-shot | 1/4 FT100 | 1/16 Zero-shot | 1/16 FT100 |
 |---|---:|---:|---:|---:|
@@ -121,12 +147,10 @@ The generator caches blocks of 100 samples in `build/` and saves the dataset in 
 
 We used GNU Octave 8.4.0, Python 3.12, NumPy 1.26.4 and SciPy 1.17.1.
 
-To reproduce the plot, install Matplotlib and run `python profiles.py cost2100-calibrated-ft/data --original /path/to/legacy/COST2100 --output profiles.png`.
+To reproduce the plot, install Matplotlib and run `python profiles.py COST2100-Fixed --original /path/to/legacy/COST2100 --output profiles.png`.
 
 ## Attribution
 
 The generator uses the [COST2100 channel model](https://github.com/cost2100/cost2100/tree/d97580cb5d6760df109bd375ab7d88a1d500ac99/matlab). The adapted single-link calculation in [one_link.m](octave/one_link.m) credits the upstream authors and carries the [GNU GPL v3 or later](octave/COPYING).
 
 L. Liu et al., “The COST 2100 MIMO channel model,” *IEEE Wireless Communications*, 19(6), 92–99, 2012.
-
-[Dataset SHA-256](metadata/COST2100-Calibrated-Outdoor-150k.zip.sha256)
