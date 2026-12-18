@@ -3,7 +3,7 @@
 \begin{table*}[t]
   \centering
   \begin{threeparttable}
-  \caption{Reported FLOPs and Outdoor NMSE (dB) on the original and corrected test sets. Bold and underlining mark the lowest and second-lowest FLOPs and NMSE at each compression ratio.}
+  \caption{FLOPs and Outdoor NMSE (dB) on the original and corrected test sets. Bold and underlining mark the lowest and second-lowest FLOPs and NMSE at each compression ratio.}
   \label{tab:outdoor-matched}
   \providecommand{\cvprwidetablestyle}{\footnotesize\setlength{\tabcolsep}{0.8pt}\renewcommand{\arraystretch}{1.16}}
   \providecommand{\proposedrow}{\rowcolor{blue!6}}
@@ -22,8 +22,8 @@
     & 35.72M & $\underline{-14.048}$ & $\bm{-7.372}$ & $+6.676$ & $\underline{-12.063}$ & $+1.985$
     & 34.14M & $-7.567$ & $\bm{-6.327}$ & $+1.241$ & $\bm{-7.372}$ & $+0.195$ \\
   CSI-StripeFormer
-    & -- & $\bm{-23.084}$ & $-4.470$ & $+18.615$ & $\bm{-12.209}$ & $+10.875$
-    & -- & $\bm{-20.318}$ & $-2.258$ & $+18.060$ & $-5.128$ & $+15.190$ \\
+    & 3.354G & $\bm{-23.084}$ & $-4.470$ & $+18.615$ & $\bm{-12.209}$ & $+10.875$
+    & 3.352G & $\bm{-20.318}$ & $-2.258$ & $+18.060$ & $-5.128$ & $+15.190$ \\
   \midrule
   \proposedrow LRP (16, 512)
     & \textbf{2.72M} & $-9.038$ & $\underline{-6.813}$ & $+2.225$ & $-8.176$ & $+0.861$
@@ -35,15 +35,14 @@
     & 8.25M & $-13.354$ & $-5.898$ & $+7.456$ & $-9.265$ & $+4.089$
     & 3.93M & $-5.914$ & $-1.826$ & $+4.088$ & $-4.375$ & $+1.539$ \\
   \proposedrow DCRNetV2-XL
-    & -- & -- & -- & -- & -- & --
-    & -- & $\underline{-17.183}$ & $-3.275$ & $+13.908$ & $\underline{-5.416}$ & $+11.767$ \\
+    & 3.351G & -- & -- & -- & -- & --
+    & 3.345G & $\underline{-17.183}$ & $-3.275$ & $+13.908$ & $\underline{-5.416}$ & $+11.767$ \\
   \bottomrule
   \end{tabularx}
   \begin{tablenotes}[flushleft]
     \footnotesize
-    \item Orig. and zero-shot (ZT) use identical pretrained weights on the original and corrected test sets, respectively. Each $\Delta$ equals the corrected score minus Orig. Positive values indicate higher error. DCRNetV2-XL was evaluated at $1/16$ only.
-    \item TransNet uses \texttt{batch\_first=True} on both sets.
-    \item FLOPs are paper values in millions (M). The large-O experiments use a different variant from the paper. Dashes mark unavailable values.
+    \item Orig. and zero-shot (ZT) use identical pretrained weights on the original and corrected test sets, respectively. Each $\Delta$ equals the corrected score minus Orig. Positive values indicate higher error.
+    \item We profiled DCRNetV2-XL and CSI-StripeFormer on one $2\times32\times32$ input, counting one multiply--accumulate as one operation. All other FLOPs come from the paper. Dashes mark unavailable results.
     \item FT100 uses the best validation checkpoint from 100 epochs on the corrected training set. LRP uses $R=16$ and $R_{\mathrm{enc}}=512$. Differences are computed before rounding.
   \end{tablenotes}
   \end{threeparttable}
