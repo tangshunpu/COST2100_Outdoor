@@ -1,6 +1,6 @@
 # COST2100 Outdoor 校准版数据集
 
-[**从 Google Drive 下载**](https://drive.google.com/file/d/1JCrCiAH7ynsc8ptr9XhnPHoBqo-D3LTo/view?usp=drivesdk) · [English](README.md) · [文件校验值](metadata/SHA256SUMS) · [仿真参数](metadata/manifest.json)
+[**从 Google Drive 下载**](https://drive.google.com/file/d/1JCrCiAH7ynsc8ptr9XhnPHoBqo-D3LTo/view?usp=drivesdk) · [测试集 NMSE](#测试集-nmse) · [English](README.md) · [文件校验值](metadata/SHA256SUMS) · [仿真参数](metadata/manifest.json)
 
 本数据集用于 CSI 反馈实验，共 **150,000 条独立生成的信道样本**。我们根据旧版 Outdoor 训练集的统计特征校准了 COST2100 仿真参数，为每条样本重新生成用户位置和散射环境，沿用常见的四个 MATLAB 文件名、变量名及维度。
 
@@ -56,6 +56,24 @@ print(x.shape, h.shape, hf.shape)
 ```
 
 模型输入 `x` 的维度依次为样本、实虚部、角度、时延。计算复数 NMSE 时使用去偏置后的 `h`。与测试集逐行对应的 `hf` 可用于计算频域相关系数 ρ。每条参考信道经过单独的正比例缩放，无法用于恢复绝对路径损耗。各划分的 `*_samples.csv` 按从零开始的行号记录种子、位置、路径数、峰值和保留能量比例。
+
+## 测试集 NMSE
+
+以下结果均来自本次发布的 20,000 条测试样本，单位为 dB。数值越低越好，**粗体**表示该列最优。
+
+| 模型 | 1/4 Zero-shot | 1/4 FT100 | 1/16 Zero-shot | 1/16 FT100 |
+|---|---:|---:|---:|---:|
+| LRP (r16-d512) | −6.813 | −8.176 | −3.600 | −3.926 |
+| CsiNet | −4.999 | −7.944 | −2.030 | −3.961 |
+| DCRNetV2-unified | −5.671 | −9.220 | −1.798 | −4.369 |
+| DCRNetV2-large-O | −5.898 | −9.265 | −1.826 | −4.375 |
+| DCRNetV2-3350m | — | — | −3.275 | −5.416 |
+| CSI-StripeFormer | −4.470 | **−12.209** | −2.258 | −5.128 |
+| TransNet (`batch_first=True`) | **−7.372** | −12.063 | **−6.327** | **−7.372** |
+
+- **Zero-shot** 直接评估旧版 Outdoor 预训练权重。**FT100** 在新训练集上对每档候选学习率微调 100 轮，按验证集最低 NMSE 选择学习率和检查点。DCRNetV2-3350m 仅测试了 1/16。
+- **TransNet** 全程启用 `batch_first=True`，注意力仅在单条 CSI 内计算。Zero-shot 在切换该设置后直接加载原预训练权重进行测试。
+- **统计方式**按测试文件原顺序，每 200 条样本先求线性 NMSE 的均值，再转为 dB，最后对 100 组结果取平均。
 
 ## 仿真设置与适用范围
 
