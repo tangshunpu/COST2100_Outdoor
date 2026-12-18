@@ -95,22 +95,22 @@ For Outdoor, each `*_samples.csv` lists the seed, user position, ray count, peak
 
 ## Test NMSE
 
-Both Outdoor test sets contain 20,000 samples. Lower NMSE (dB) is better. The change in parentheses is **Δ = corrected NMSE − original NMSE**. A positive value means higher error. Bold marks the best result in each corrected column.
+Both Outdoor test sets contain 20,000 samples. FLOPs are paper values in millions (M). A dash marks an unreported value. Lower NMSE (dB) is better. The change in parentheses is **Δ = corrected NMSE − original NMSE**. A positive value means higher error. Bold marks the lowest FLOPs and the lowest corrected NMSE in each column.
 
-| Model | 1/4 Original | 1/4 ZT (Δ) | 1/4 FT100 (Δ) | 1/16 Original | 1/16 ZT (Δ) | 1/16 FT100 (Δ) |
-|---|---:|---:|---:|---:|---:|---:|
-| LRP (r16-d512) | −9.038 | −6.813 (+2.225) | −8.176 (+0.861) | −4.190 | −3.600 (+0.590) | −3.926 (+0.264) |
-| CsiNet | −8.754 | −4.999 (+3.755) | −7.944 (+0.810) | −4.510 | −2.030 (+2.480) | −3.961 (+0.549) |
-| DCRNetV2-unified | −12.987 | −5.671 (+7.316) | −9.220 (+3.767) | −5.846 | −1.798 (+4.048) | −4.369 (+1.476) |
-| DCRNetV2-large-O | −13.354 | −5.898 (+7.456) | −9.265 (+4.089) | −5.914 | −1.826 (+4.088) | −4.375 (+1.539) |
-| DCRNetV2-XL | — | — | — | −17.183 | −3.275 (+13.908) | −5.416 (+11.767) |
-| CSI-StripeFormer | −23.084 | −4.470 (+18.615) | **−12.209** (+10.875) | −20.318 | −2.258 (+18.060) | −5.128 (+15.190) |
-| TransNet | −14.048 | **−7.372** (+6.676) | −12.063 (+1.985) | −7.567 | **−6.327** (+1.241) | **−7.372** (+0.195) |
+| Model | 1/4 FLOPs | 1/4 Original | 1/4 ZT (Δ) | 1/4 FT100 (Δ) | 1/16 FLOPs | 1/16 Original | 1/16 ZT (Δ) | 1/16 FT100 (Δ) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| LRP (r16-d512) | **2.72M** | −9.038 | −6.813 (+2.225) | −8.176 (+0.861) | **1.54M** | −4.190 | −3.600 (+0.590) | −3.926 (+0.264) |
+| CsiNet | 5.41M | −8.754 | −4.999 (+3.755) | −7.944 (+0.810) | 3.84M | −4.510 | −2.030 (+2.480) | −3.961 (+0.549) |
+| DCRNetV2-unified | 6.59M | −12.987 | −5.671 (+7.316) | −9.220 (+3.767) | 3.66M | −5.846 | −1.798 (+4.048) | −4.369 (+1.476) |
+| DCRNetV2-large-O | 8.25M | −13.354 | −5.898 (+7.456) | −9.265 (+4.089) | 3.93M | −5.914 | −1.826 (+4.088) | −4.375 (+1.539) |
+| DCRNetV2-XL | — | — | — | — | — | −17.183 | −3.275 (+13.908) | −5.416 (+11.767) |
+| CSI-StripeFormer | — | −23.084 | −4.470 (+18.615) | **−12.209** (+10.875) | — | −20.318 | −2.258 (+18.060) | −5.128 (+15.190) |
+| TransNet | 35.72M | −14.048 | **−7.372** (+6.676) | −12.063 (+1.985) | 34.14M | −7.567 | **−6.327** (+1.241) | **−7.372** (+0.195) |
 
 - **Original and zero-shot (ZT)** use the same pretrained weights on the original and corrected test sets, respectively.
 - **FT100** starts from those weights. We fine-tuned for 100 epochs per learning rate on the corrected training set and selected the checkpoint with the lowest validation NMSE.
 - **TransNet** uses `batch_first=True` on both datasets.
-- **DCRNetV2-large-O** uses 7.00M FLOPs at 1/4 and 3.97M at 1/16. We tested **DCRNetV2-XL** at 1/16 only.
+- For **DCRNetV2-large-O**, FLOPs describe the paper variant. We measured NMSE with a different variant. We tested **DCRNetV2-XL** at 1/16 only.
 
 We average linear NMSE over each group of 200 consecutive samples, convert each mean to dB and average the 100 group scores. We calculate changes before rounding. [Download the scores, selected epochs and checkpoint hashes](metadata/outdoor-matched.csv) · [LaTeX table](metadata/outdoor-matched.tex)
 
