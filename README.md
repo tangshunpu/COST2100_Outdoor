@@ -69,11 +69,11 @@ Test NMSE in dB on the 20,000 released test samples. Lower is better. **Bold** m
 | CsiNet | −4.999 | −7.944 | −2.030 | −3.961 |
 | DCRNetV2-unified | −5.671 | −9.220 | −1.798 | −4.369 |
 | DCRNetV2-large-O | −5.898 | −9.265 | −1.826 | −4.375 |
-| DCRNetV2-3350m | — | — | −3.275 | −5.416 |
+| DCRNetV2-XL | — | — | −3.275 | −5.416 |
 | CSI-StripeFormer | −4.470 | **−12.209** | −2.258 | −5.128 |
 | TransNet (`batch_first=True`) | **−7.372** | −12.063 | **−6.327** | **−7.372** |
 
-- **Zero-shot** uses the pretrained Outdoor weights directly. For **FT100**, we fine-tuned each candidate for 100 epochs on the released training split and selected the learning rate and checkpoint with the lowest validation NMSE. DCRNetV2-3350m was evaluated only at 1/16.
+- **Zero-shot** uses the pretrained Outdoor weights directly. For **FT100**, we fine-tuned each candidate for 100 epochs on the released training split and selected the learning rate and checkpoint with the lowest validation NMSE. DCRNetV2-XL was evaluated only at 1/16.
 - **TransNet** uses `batch_first=True` throughout, so attention stays within each CSI sample. Its zero-shot results use the original pretrained weights with this setting enabled.
 - **Aggregation** follows the test file order. We averaged per-sample linear NMSE within each group of 200, converted each mean to dB, then averaged the 100 group scores.
 
