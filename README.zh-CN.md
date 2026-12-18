@@ -114,6 +114,12 @@ DCRNetV2-XL 和 CSI-StripeFormer 的 FLOPs 按单条 `2 × 32 × 32` 输入实�
 
 按文件顺序每 200 条样本先求线性 NMSE 的均值，再转为 dB，最后对 100 组取平均。差值用未舍入的分数计算。[下载完整分数、入选轮次和权重校验值](metadata/outdoor-matched.csv) · [LaTeX 表格](metadata/outdoor-matched.tex)
 
+### 模型规模与过拟合
+
+在 1/16 压缩率下，将 DCRNetV2 从 unified 扩大到 XL，原版测试集上的 NMSE 降低了 **11.34 dB**，在修正版测试集上进行零样本测试时仅降低了 **1.48 dB**。与 XL 计算量相近的 CSI-StripeFormer 相对 DCRNetV2-unified 的优势也从 **14.47 dB** 缩小到 **0.46 dB**。
+
+原版测试集的所有样本都出现在训练集中。两个大模型的优势主要集中在这些重复样本上，表现出明显的过拟合迹象。**原版测试集高估了扩大模型规模带来的泛化收益。**
+
 ## 仿真设置
 
 | 参数 | 设置 |

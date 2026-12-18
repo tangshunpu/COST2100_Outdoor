@@ -114,6 +114,12 @@ We profiled DCRNetV2-XL and CSI-StripeFormer on one `2 × 32 × 32` input, count
 
 We average linear NMSE over each group of 200 consecutive samples, convert each mean to dB and average the 100 group scores. We calculate changes before rounding. [Download the scores, selected epochs and checkpoint hashes](metadata/outdoor-matched.csv) · [LaTeX table](metadata/outdoor-matched.tex)
 
+### Model scaling and overfitting
+
+At 1/16, scaling DCRNetV2 from unified to XL reduced NMSE by **11.34 dB** on the original test set but only **1.48 dB** on the corrected test set in zero-shot evaluation. CSI-StripeFormer uses about as many FLOPs as XL. Its advantage over DCRNetV2-unified fell from **14.47 dB** to **0.46 dB**.
+
+Every original test sample also appeared in training. Both large models gained far more on these repeated samples than on unseen channels, a sign of overfitting. **The original test set overstated the generalization gains from scaling.**
+
 ## Simulation settings
 
 | Setting | Value |
