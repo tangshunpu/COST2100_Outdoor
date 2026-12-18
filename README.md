@@ -6,7 +6,7 @@ This dataset supports CSI feedback experiments with **100,000 training, 30,000 v
 
 ## Why regenerate the splits?
 
-In the [legacy files we checked](metadata/original.sha256), every validation and test input also appeared in training. Removing those rows would leave no held-out examples. We generated all three splits with distinct seeds, user locations and channel realizations.
+In our copy of the [legacy CsiNet Outdoor dataset](https://github.com/sydney222/Python_CsiNet#step2-data-preparation), every validation and test input also appeared in training. Removing those rows would leave no held-out examples. We generated all three splits with distinct seeds, user locations and channel realizations.
 
 | Split | Rows | Unique legacy inputs | Unique released inputs | Released rows also in another split |
 |---|---:|---:|---:|---:|
@@ -79,7 +79,7 @@ Test NMSE in dB on the 20,000 released test samples. Lower is better. **Bold** m
 
 ## Simulation and scope
 
-This is an independent, statistically calibrated reconstruction of Outdoor. The original data-generation script was unavailable. The overlap findings apply to the specific legacy files identified above.
+This is an independent, statistically calibrated reconstruction of Outdoor. The original data-generation script was unavailable. The overlap findings apply to the files identified by the [legacy SHA-256 checksums](metadata/original.sha256).
 
 | Setting | Value used in this release |
 |---|---|
