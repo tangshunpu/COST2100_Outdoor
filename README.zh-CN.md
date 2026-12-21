@@ -155,6 +155,10 @@ python verify.py generated
 
 安装 Matplotlib 后，运行 `python profiles.py COST2100-Fixed --original /path/to/legacy/COST2100 --output profiles.png` 可复现功率分布图。
 
+## 许可证
+
+本仓库自有的中英文文档和独立 Python 工具采用 [MIT + NO CLAUDE（MITNC-1.0）](LICENSE)。`octave/` 目录、上游模型、外链数据及其他第三方材料不在本次换证范围内；[`octave/one_link.m`](octave/one_link.m) 的 GPL 条款不变。
+
 ## 来源
 
 仿真使用 [COST2100 信道模型](https://github.com/cost2100/cost2100/tree/d97580cb5d6760df109bd375ab7d88a1d500ac99/matlab)。[单链路计算实现](octave/one_link.m)保留了上游作者信息，适用 [GNU GPL v3 或后续版本](octave/COPYING)。
