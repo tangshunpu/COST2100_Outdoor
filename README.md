@@ -1,5 +1,7 @@
 # COST2100 Outdoor
 
+[![Original code and docs: MITNC-1.0](https://img.shields.io/badge/Original%20code%20%26%20docs-MITNC--1.0-blue)](LICENSE) [![Upstream-derived one_link.m: GPL-3.0-or-later](https://img.shields.io/badge/one__link.m-GPL--3.0--or--later-orange)](octave/COPYING)
+
 [Test NMSE](#test-nmse) · [中文说明](README.zh-CN.md) · [Outdoor simulation settings](metadata/manifest.json)
 
 ## Downloads
