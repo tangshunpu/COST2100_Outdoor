@@ -155,6 +155,10 @@ We used GNU Octave 8.4.0, Python 3.12, NumPy 1.26.4 and SciPy 1.17.1.
 
 To reproduce the plot, install Matplotlib and run `python profiles.py COST2100-Fixed --original /path/to/legacy/COST2100 --output profiles.png`.
 
+## License
+
+The original portions of this documentation and the standalone Python utilities use the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE). The `octave/` directory, upstream model, linked datasets, and other third-party material are not relicensed. The GPL terms on [`octave/one_link.m`](octave/one_link.m) are unchanged.
+
 ## Attribution
 
 The generator uses the [COST2100 channel model](https://github.com/cost2100/cost2100/tree/d97580cb5d6760df109bd375ab7d88a1d500ac99/matlab). The adapted single-link calculation in [one_link.m](octave/one_link.m) credits the upstream authors and carries the [GNU GPL v3 or later](octave/COPYING).
