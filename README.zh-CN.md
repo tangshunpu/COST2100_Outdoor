@@ -1,5 +1,7 @@
 # COST2100 Outdoor 校准版数据集
 
+[![Original code and docs: MITNC-1.0](https://img.shields.io/badge/Original%20code%20%26%20docs-MITNC--1.0-blue)](LICENSE) [![Upstream-derived one_link.m: GPL-3.0-or-later](https://img.shields.io/badge/one__link.m-GPL--3.0--or--later-orange)](octave/COPYING)
+
 [测试集 NMSE](#测试集-nmse) · [English](README.md) · [Outdoor 仿真参数](metadata/manifest.json)
 
 ## 数据下载
